@@ -1,73 +1,241 @@
+/* ==========================================
+   1. VARIABLES Y RESET GENERAL
+   ========================================== */
+/* Copia aquí dentro de :root las variables que tengas en tu sección 8 */
+:root {
+  --color-texto: #333333;
+  --color-fondo: #ffffff;
+  --color-superficie: #f9f9f9;
+  --color-primario: #0066cc;
+  --color-primario-oscuro: #004488;
+  --color-secundario: #666666;
+  --color-acento: #ff9900;
+  --color-borde: #cccccc;
+  --fuente-base: system-ui, sans-serif;
+  --ancho-contenido: 1200px;
+  --radio: 8px;
+  --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Selector universal para control de cajas */
 * {
   box-sizing: border-box;
 }
 
+/* ==========================================
+   2. BASE Y TIPOGRAFÍA
+   ========================================== */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: #16324f;
-  background-color: #f4f8fb;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-header,
-main,
-footer {
+a {
+  color: var(--color-primario);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* ==========================================
+   3. ESTRUCTURA
+   ========================================== */
+main {
+  width: min(100% - 2rem, var(--ancho-contenido));
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+}
+
+section + section {
+  margin-top: 3rem;
+}
+
+/* ==========================================
+   4. NAVEGACIÓN Y CABECERA
+   ========================================== */
+.cabecera-sitio {
+  padding: 1rem max(1rem, calc((100% - var(--ancho-contenido)) / 2));
+  color: #ffffff;
+  background: var(--color-primario-oscuro);
+}
+
+.marca {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  color: #ffffff;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  background: var(--color-primario);
+}
+
+/* ==========================================
+   5. COMPONENTES
+   ========================================== */
+.etiqueta {
+  margin-bottom: 0.25rem;
+  color: var(--color-secundario);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tarjeta,
+.mensaje-confirmacion,
+.formulario fieldset {
   padding: 1.5rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
 
-header {
-  color: #ffffff;
-  background-color: #145da0;
-}
-
+.boton,
 button {
-  padding: 0.75rem 1rem;
+  display: inline-block;
+  width: fit-content;
+  padding: 0.7rem 1rem;
   color: #ffffff;
-  background-color: #2a7f62;
+  background: var(--color-primario);
   border: 0;
-  border-radius: 0.4rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.cabecera-sitio,
-.menu,
-.grilla-tarjetas {
-display: flex;
-gap: 1rem;
+.boton:hover,
+button:hover {
+  background: var(--color-primario-oscuro);
 }
-.cabecera-sitio {
-align-items: center;
-justify-content: space-between;
+
+/* ==========================================
+   6. TABLAS Y FORMULARIOS
+   ========================================== */
+.tabla-contenedor {
+  max-width: 100%;
+  overflow-x: auto;
 }
-.menu {
-padding: 0;
-list-style: none;
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
 }
-.marca,
-.menu a,
-.pie-sitio a {
-color: inherit;
+
+caption,
+th,
+td {
+  padding: 0.75rem;
+  text-align: left;
 }
-main {
-max-width: 70rem;
-margin-inline: auto;
+
+th,
+td {
+  border: 1px solid var(--color-borde);
 }
-.grilla-tarjetas {
-flex-wrap: wrap;
+
+thead {
+  color: #ffffff;
+  background: var(--color-primario);
 }
-.tarjeta {
-flex: 1 1 18rem;
-padding: 1rem;
-background: #ffffff;
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
 }
-img {
-max-width: 100%;
-height: auto;
+
+.formulario fieldset {
+  display: grid;
+  gap: 0.75rem;
 }
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 0.7rem;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid var(--color-borde);
+  border-radius: 0.4rem;
+  font: inherit;
+}
+
+.formulario input[type="radio"],
+.formulario input[type="checkbox"] {
+  width: auto;
+}
+
+/* ==========================================
+   7. MULTIMEDIA, ACCESIBILIDAD Y ESTADOS
+   ========================================== */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+input:required,
+select:required,
+textarea:required {
+  border-left: 0.3rem solid var(--color-primario);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primario);
+}
+
 .salto-contenido {
-position: absolute;
-left: -10000px;
+  position: absolute;
+  padding: 0.6rem 1rem;
+  color: #ffffff;
+  background: var(--color-primario-oscuro);
+  transform: translateY(-150%);
 }
+
 .salto-contenido:focus {
-position: static;
+  transform: translateY(0);
 }
